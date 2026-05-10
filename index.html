@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siz uchun maxsus ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { height: 100%; overflow: hidden; font-family: 'Poppins', sans-serif; background: #000; }
+
+        /* Kirish sahifasi */
+        #intro {
+            position: fixed; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 100; transition: 1s ease-in-out;
+        }
+
+        .heart-btn {
+            padding: 20px 40px; font-size: 24px;
+            background: white; color: #ff4d6d;
+            border: none; border-radius: 50px;
+            cursor: pointer; font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: 0.3s; animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 20px rgba(255,255,255,0); }
+            100% { transform: scale(1); }
+        }
+
+        /* Asosiy sahifa */
+        #main-content {
+            position: relative; width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; transition: 2s ease-in;
+        }
+
+        .video-bg {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%; object-fit: cover;
+            z-index: -1; filter: brightness(0.4);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 50px; border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center; color: white;
+            max-width: 600px; z-index: 10;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+        }
+
+        h1 { font-size: 32px; margin-bottom: 20px; color: #ff85a1; }
+        p { font-size: 20px; line-height: 1.8; font-style: italic; }
+
+        /* JS Yurakchalar effekti */
+        .heart {
+            position: fixed; color: #ff4d6d;
+            font-size: 20px; pointer-events: none;
+            animation: move linear forwards;
+        }
+
+        @keyframes move {
+            to { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1-SAHIFA -->
+    <div id="intro">
+        <button class="heart-btn" onclick="openSurprise()">Meni bosing ❤️</button>
+    </div>
+
+    <!-- 2-SAHIFA -->
+    <div id="main-content">
+        <video id="myVideo" loop muted playsinline class="video-bg">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-starry-night-sky-with-shining-stars-1582-large.mp4" type="video/mp4">
+        </video>
+
+        <div class="glass-card">
+            <h1>Yuragimdagi borimga...</h1>
+            <p id="typed-text">
+                Har bir kunim siz bilan munavvar,
+                Sizsiz dunyo menga begona.
+                Mehringizdan mast bo'lib dillar,
+                Sizni sevaman, tanho, yagona.
+            </p>
+            <p style="margin-top: 25px; font-size: 16px; color: #ffb3c1;">Doimo yonimda bo'ling! ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        function openSurprise() {
+            // Birinchi sahifani yashirish
+            document.getElementById('intro').style.transform = 'translateY(-100%)';
+            
+            // Ikkinchi sahifani ko'rsatish
+            const main = document.getElementById('main-content');
+            main.style.opacity = '1';
+
+            // Videoni qo'yish
+            const video = document.getElementById('myVideo');
+            video.play();
+
+            // Yurakchalar yomg'irini boshlash
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.duration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            
+            document.body.appendChild(heart);
+
+            const animationDuration = Math.random() * 3 + 2;
+            heart.style.animation = `move ${animationDuration}s linear forwards`;
+
+            setTimeout(() => {
+                heart.remove();
+            }, animationDuration * 1000);
+        }
+    </script>
+</body>
+</html>
